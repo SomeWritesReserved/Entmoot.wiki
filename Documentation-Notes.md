@@ -1,0 +1,3 @@
+* Clients will sync their game ticks to the server's ticks. This way all network communications will be consistent: clients can tell the server what frame they are rendering and since those frame IDs match the server's IDs, lag compensation becomes easy.
+  * It remains to be seen how this will be affected by latency and jitter.
+  * The alternative would be for the client to just keep track of server frame IDs separately and interpolate the IDs.
