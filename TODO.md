@@ -4,3 +4,4 @@
 * Store snapshots every frame of all relevant information: StateSnapshots, what packets are incoming/old, current frame, render frame number, interpolation state, etc.
   * Should then be able to rerun simulation step-by-step to debug.
   * Save to file and replay.
+* Test simulated jitter and packet drop to make sure interpolation always looks good.
