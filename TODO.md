@@ -5,3 +5,5 @@
   * Should then be able to rerun simulation step-by-step to debug.
   * Save to file and replay.
 * Test simulated jitter and packet drop to make sure interpolation always looks good.
+* Measure latency between client and server.
+  * Can the render frame offset be changed dynamically if latency changes?
