@@ -1,0 +1,8 @@
+MTU = 1500 bytes. Strive not to go above this per packet otherwise packets will split.
+
+Most games seem to use about 150-250 Kilobits-per-second.
+
+The following tables shows how many bytes can make up a single update given the targeted bandwidth usage and given update rate
+| |3.2 Mbps (400,000 bytes)|3.0 Mbps (375,000 bytes)|240 Kbps (30,000 bytes)|180 Mbps (22,500 bytes)|
+|Every 4 ticks (15 updates/sec)|26,666|25,000|2000|1500|
+|Every 3 ticks (20 updates/sec)|20,000|18,750|1500|1125|
