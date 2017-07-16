@@ -8,3 +8,5 @@
 * Test simulated jitter and packet drop to make sure interpolation always looks good.
 * Measure latency between client and server.
   * Can the render frame offset be changed dynamically if latency changes?
+
+* When there are enough dropped packets to cause interpolation loss, when new packets come back in there is a large jump in rendered positions (since interpolation will start in the middle).
