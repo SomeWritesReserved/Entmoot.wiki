@@ -1,3 +1,7 @@
+## Next/Now
+* Compare client and server states visually for differences.
+
+## Soon
 * Add debugging tools to drop specific packets, reorder, etc.
 * Store snapshots every frame of all relevant information: StateSnapshots, what packets are incoming/old, current frame, render frame number, interpolation state, etc.
   * Should then be able to rerun simulation step-by-step to debug.
