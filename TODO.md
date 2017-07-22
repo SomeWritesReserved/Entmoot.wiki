@@ -1,5 +1,6 @@
 ## Next/Now
 * Compare client and server states visually for differences.
+* Have some way to check for prediction errors and smoothly correct.
 
 ## Soon
 * Add debugging tools to drop specific packets, reorder, etc.
