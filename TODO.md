@@ -1,7 +1,6 @@
 ## Next/Now
 * Compare client and server states visually for differences.
-* Have some way to check for prediction errors and smoothly correct.
-  * When there is a client prediction error/desync (which is calculated by the client storing all of its past predicted positions), the client needs to update all the other predicted positions _after_ the desynced tick otherwise the error will continue to compound.
+* Should client prediction build off of the most recently received server tick (instead of the current interpolated end frame)? This could mean we correct for errors sooner.
 
 ## Soon
 * Add debugging tools to drop specific packets, reorder, etc.
