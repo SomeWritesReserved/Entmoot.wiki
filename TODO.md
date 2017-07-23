@@ -2,6 +2,7 @@
 * Compare client and server states visually for differences.
 * Should client prediction build off of the most recently received server tick (instead of the current interpolated end frame)? This could mean we correct for errors sooner.
 
+
 ## Soon
 * Add debugging tools to drop specific packets, reorder, etc.
 * Store snapshots every frame of all relevant information: StateSnapshots, what packets are incoming/old, current frame, render frame number, interpolation state, etc.
@@ -10,9 +11,12 @@
   * Both client and server so can see discrepancies at exact frames.
 * Measure latency between client and server.
   * Can the render frame offset be changed dynamically if latency changes?
+  * This is needed so the client can know how far back to set the rendered frame.
 
 
 ## Long Term
-* Client commands.
-* Prediction.
+* Lag compensation.
+* Delta compression.
+* Events.
 * Prioritization.
+* Library reorganization.
