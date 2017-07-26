@@ -1,6 +1,7 @@
 ## Next/Now
 * Compare client and server states visually for differences.
 * Should client prediction build off of the most recently received server tick (instead of the current interpolated end frame)? This could mean we correct for errors sooner.
+* Add a way for the server to tell the client what entity it owns and should predict for.
 
 
 ## Soon
