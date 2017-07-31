@@ -6,7 +6,7 @@
 
 ## Soon
 * Unit tests.
-  * Packet jitter, recovering from interpolation loss, out of order packets.
+  * Packet jitter, recovering from interpolation loss, out of order packets, client-side prediction errors.
 * Add debugging tools to drop specific packets, reorder, etc.
 * Store snapshots every frame of all relevant information: StateSnapshots, what packets are incoming/old, current frame, render frame number, interpolation state, etc.
   * Should then be able to rerun simulation step-by-step to debug.
