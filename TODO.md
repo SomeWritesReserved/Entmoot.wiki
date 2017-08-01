@@ -1,11 +1,12 @@
 ## Next/Now
-* Compare client and server states visually for differences.
 * Should client prediction build off of the most recently received server tick (instead of the current interpolated end frame)? This could mean we correct for errors sooner.
-* Client side prediction fails when extrapolation occurs.
 * Add a way for the server to tell the client what entity it owns and should predict for.
+  * Server should throw away any commands the client sent for a entity it no longer owns, clients should throw away predictions for an entity it no longer owns.
+  * This means prediction errors really need to have interpolated corrections.
 
 
 ## Soon
+* Handling arbitrary numbers of entities.
 * Unit tests.
   * Packet jitter, recovering from interpolation loss, out of order packets.
   * Client-side prediction errors, changing owned entity.
@@ -21,6 +22,7 @@
 
 ## Long Term
 * Lag compensation.
+  * Compare client and server states visually for differences.
 * Delta compression.
 * Events.
 * Prioritization.
