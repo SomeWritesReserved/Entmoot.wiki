@@ -8,6 +8,7 @@
 ## Soon
 * Handling arbitrary numbers of entities.
 * Clean up date usage (remove old packets, be less wasteful, etc.).
+* Be more intelligent with grabbing "latest" packets, won't be last in list due to packet loss.
 * Unit tests.
   * Packet jitter, recovering from interpolation loss, out of order packets.
   * Client-side prediction errors, changing owned entity.
