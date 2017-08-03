@@ -3,6 +3,7 @@
   * Server should throw away any commands the client sent for a entity it no longer owns, clients should throw away predictions for an entity it no longer owns.
   * This means prediction errors really need to have interpolated corrections.
     * Maybe not, since the previously owned entity will be in the render state, it'll lerp back once its no longer predicted.
+* Add max predicted frames without server sync (for packet loss).
 
 
 ## Soon
