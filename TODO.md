@@ -22,7 +22,7 @@
 * Measure latency between client and server.
   * Can the render frame offset be changed dynamically if latency changes?
   * This is needed so the client can know how far back to set the rendered frame.
-
+* Recovering from packet loss takes a long time to smooth back to corrected position (always RenderDelay+1 frames?).
 
 ## Long Term
 * Lag compensation.
