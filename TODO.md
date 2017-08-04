@@ -1,8 +1,5 @@
 ## Next/Now
-* Add a way for the server to tell the client what entity it owns and should predict for.
-  * Server should throw away any commands the client sent for a entity it no longer owns, clients should throw away predictions for an entity it no longer owns.
-  * This means prediction errors really need to have interpolated corrections.
-    * Maybe not, since the previously owned entity will be in the render state, it'll lerp back once its no longer predicted.
+* Client side prediction needs to handle commands that apply to several owned entities at once (during an owned entity switch).
 * Add max predicted frames without server sync (for packet loss).
 
 
@@ -11,6 +8,9 @@
 * Handling connecting clients.
 * Clean up date usage (remove old packets, be less wasteful, etc.).
 * Be more intelligent with grabbing "latest" packets, won't be last in list due to packet loss.
+* Client-side prediction errors should be smoothly corrected.
+  * Important for when switching client owned entities, there will be some number of predicted ticks that need to be rolled back. Might not be important for an FPS since the old entity probably won't be rendered anymore.
+  * Might not be needed since the previously owned entity will be in the render state, it'll lerp back once its no longer predicted.
 * Unit tests.
   * Packet jitter, recovering from interpolation loss, out of order packets.
   * Client-side prediction errors, changing owned entity.
