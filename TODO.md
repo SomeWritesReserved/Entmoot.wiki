@@ -1,5 +1,4 @@
 ## Next/Now
-* Client side prediction needs to handle commands that apply to several owned entities at once (during an owned entity switch).
 
 
 ## Soon
@@ -24,6 +23,7 @@
 
 ## Shelved
 * Client-side prediction errors should be smoothly corrected.
+  * Right now predicted entities circumvent interpolation by setting the most recently received update (plus local predicted commands) as the render state for that entity. Instead consider applying predicted commands to the render state.
   * Important for when switching client owned entities, there will be some number of predicted ticks that need to be rolled back. Might not be important for an FPS since the old entity probably won't be rendered anymore.
     * Might not be needed since the previously owned entity will be in the render state, it'll lerp back once its no longer predicted.
   * Important for if there is a prediction limit during packet loss (see below).
@@ -31,7 +31,8 @@
   * This definitely feels like the right thing to do so clients aren't running around while disconnected, but it also causes terrible snapping once the packet loss is over and the client recovers. In this case doing full prediction the whole time means the client never even notices the packet loss but with the cap the client will stutter.
   * This can simply be done by doing .Take() on the clientCommandNotAckedByServer foreach.
   * This really needs client side errors to be smoothly corrected (see above).
-
+* Client side prediction needs to handle commands that apply to several owned entities at once (during an owned entity switch).
+  * Not sure this is high enough of a use-case.
 
 ## Goals
 * Lag compensation.
