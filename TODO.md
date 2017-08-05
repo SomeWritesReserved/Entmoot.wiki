@@ -6,10 +6,6 @@
 * Handling connecting new clients.
 * Clean up date usage (remove old packets, be less wasteful, etc.).
 * Be more intelligent with grabbing "latest" packets, won't be last in list due to packet loss.
-* Unit tests.
-  * Packet jitter, recovering from interpolation loss, out of order packets.
-  * Client-side prediction errors, changing owned entity.
-  * Server-side tests: successive dropped packets from client (handling multiple commands).
 * Add debugging tools to drop specific packets, reorder, etc.
 * Store snapshots every frame of all relevant information: StateSnapshots, what packets are incoming/old, current frame, render frame number, interpolation state, etc.
   * Should then be able to rerun simulation step-by-step to debug.
@@ -19,6 +15,12 @@
   * Can the render frame offset be changed dynamically if latency changes?
   * This is needed so the client can know how far back to set the rendered frame.
 * Recovering from packet loss takes a long time to smooth back to corrected position (always RenderDelay+1 frames?).
+
+
+## Unit Tests
+* Packet jitter, out of order packets.
+* Client-side prediction errors, changing owned entity.
+* Server-side tests: successive dropped packets from client (handling multiple commands).
 
 
 ## Shelved
