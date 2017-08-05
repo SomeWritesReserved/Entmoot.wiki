@@ -1,16 +1,12 @@
 ## Next/Now
 * Client side prediction needs to handle commands that apply to several owned entities at once (during an owned entity switch).
-* Add max predicted frames without server sync (for packet loss).
 
 
 ## Soon
-* Handling arbitrary numbers of entities.
-* Handling connecting clients.
+* Handling arbitrary numbers of entities and new entities.
+* Handling connecting new clients.
 * Clean up date usage (remove old packets, be less wasteful, etc.).
 * Be more intelligent with grabbing "latest" packets, won't be last in list due to packet loss.
-* Client-side prediction errors should be smoothly corrected.
-  * Important for when switching client owned entities, there will be some number of predicted ticks that need to be rolled back. Might not be important for an FPS since the old entity probably won't be rendered anymore.
-  * Might not be needed since the previously owned entity will be in the render state, it'll lerp back once its no longer predicted.
 * Unit tests.
   * Packet jitter, recovering from interpolation loss, out of order packets.
   * Client-side prediction errors, changing owned entity.
@@ -25,7 +21,19 @@
   * This is needed so the client can know how far back to set the rendered frame.
 * Recovering from packet loss takes a long time to smooth back to corrected position (always RenderDelay+1 frames?).
 
-## Long Term
+
+## Shelved
+* Client-side prediction errors should be smoothly corrected.
+  * Important for when switching client owned entities, there will be some number of predicted ticks that need to be rolled back. Might not be important for an FPS since the old entity probably won't be rendered anymore.
+    * Might not be needed since the previously owned entity will be in the render state, it'll lerp back once its no longer predicted.
+  * Important for if there is a prediction limit during packet loss (see below).
+* Add max predicted frames without server sync (for packet loss).
+  * This definitely feels like the right thing to do so clients aren't running around while disconnected, but it also causes terrible snapping once the packet loss is over and the client recovers. In this case doing full prediction the whole time means the client never even notices the packet loss but with the cap the client will stutter.
+  * This can simply be done by doing .Take() on the clientCommandNotAckedByServer foreach.
+  * This really needs client side errors to be smoothly corrected (see above).
+
+
+## Goals
 * Lag compensation.
   * Compare client and server states visually for differences.
 * Delta compression.
