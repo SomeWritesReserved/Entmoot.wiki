@@ -4,7 +4,7 @@
 ## Soon
 * Handling arbitrary numbers of entities and new entities.
 * Handling connecting new clients.
-* Clean up date usage (remove old packets, be less wasteful, etc.).
+* Clean up data usage (remove old packets, be less wasteful, etc.).
 * Be more intelligent with grabbing "latest" packets, won't be last in list due to packet loss.
 * Add debugging tools to drop specific packets, reorder, etc.
 * Store snapshots every frame of all relevant information: StateSnapshots, what packets are incoming/old, current frame, render frame number, interpolation state, etc.
