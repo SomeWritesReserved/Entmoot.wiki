@@ -18,7 +18,7 @@
 
 
 ## Unit Tests
-* Interpolation: Packet jitter, out of order packets.
+* Interpolation: Packet jitter, out of order packets, single-dropped packet.
 * Client-side prediction: changing owned entity.
 * Server-side tests: successive dropped packets from client (handling multiple commands).
 
