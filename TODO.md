@@ -18,8 +18,8 @@
 
 
 ## Unit Tests
-* Packet jitter, out of order packets.
-* Client-side prediction errors, changing owned entity.
+* Interpolation: Packet jitter, out of order packets.
+* Client-side prediction: changing owned entity.
 * Server-side tests: successive dropped packets from client (handling multiple commands).
 
 
