@@ -12,3 +12,7 @@
   * I think this is better since if we are at frame 12 and decide to reinterpolate towards 15 its possible the entities start moving backward which is subjectively "more wrong" than if they were just using the coarser interpolation data of 10 to 20.
     * Consider frame 10 had position 300, frame 15 had position 300, and frame 20 had position 350. At frame twelve we would have interpolated the position to 310. If we decided to reinterpolate upon receiving frame 15's data, then we would interpolate the position from 310 back to 300, thus making it look like the entity traveled backwards for a frame but this was never the case.
     * Its possible that to _not_ reinterpolate has its own broken cases that I can't think of at the moment.
+* Server will do lag compensation based on client's sent interpolation frames.
+  * Theoretically we could instead be given just the client's tick and know when its interpolating between because we know what we sent, but this doesn't work since packets could be dropped and we don't know what actually made it through.
+  * This could be less secure since its another way for the client to lie/cheat and give the server bogus frames to interpolate between.
+  * This can be circumvented by making sure the client is sending interpolation frames that were actually sent by the client and are close enough together.
