@@ -38,8 +38,6 @@
   * Not sure this is high enough of a use-case.
 
 ## Goals
-* Lag compensation.
-  * Compare client and server states visually for differences.
 * Delta compression.
 * Events.
 * Prioritization.
