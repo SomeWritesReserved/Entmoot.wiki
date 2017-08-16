@@ -1,5 +1,5 @@
 ## Next/Now
-
+* Creating new entities can use the same ID twice in a frame. Need to tag entity IDs that have been consumed but not yet fully created.
 
 ## Soon
 * Handling arbitrary numbers of entities and new entities.
