@@ -2,6 +2,8 @@
 * Creating new entities can use the same ID twice in a frame. Need to tag entity IDs that have been consumed but not yet fully created.
 
 ## Soon
+* Should entities _not_ reuse IDs to avoid potential networking confusing with destroyed/created entities and interpolation?
+  * Maybe have an index for the array and an ID that is never reused.
 * Handling arbitrary numbers of entities and new entities.
 * Handling connecting new clients.
 * Clean up data usage (remove old packets, be less wasteful, etc.).
