@@ -1,5 +1,6 @@
 ## Next/Now
-* Creating new entities can use the same ID twice in a frame. Need to tag entity IDs that have been consumed but not yet fully created.
+* Client/Server as systems or entitymanagers?
+* Dependencies between systems? Client needs to know about input, possibly argument to make the entitymanagers.
 
 ## Soon
 * Should entities _not_ reuse IDs to avoid potential networking confusing with destroyed/created entities and interpolation?
