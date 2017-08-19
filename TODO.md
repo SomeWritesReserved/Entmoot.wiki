@@ -1,6 +1,7 @@
 ## Next/Now
-* Client/Server as systems or entitymanagers?
 * Dependencies between systems? Client needs to know about input, possibly argument to make the entitymanagers.
+* Client should use EntityManager?
+  * Yes but how, it takes over all entities. Have an interpolation system and then prediction system?
 * Make initial entities put inside an EntityManager available immediately on first tick (rather than having to update once to flush pending entities to the real array).
 
 ## Soon
