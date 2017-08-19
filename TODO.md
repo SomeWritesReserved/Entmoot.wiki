@@ -1,7 +1,7 @@
 ## Next/Now
-* Dependencies between systems? Client needs to know about input, possibly argument to make the entitymanagers.
 * Client should use EntityManager?
   * Yes but how, it takes over all entities. Have an interpolation system and then prediction system?
+  * Both Client and Server should move away from storing StateSnapshots and instead rely on exposed Entities from EntityManager.
 * Make initial entities put inside an EntityManager available immediately on first tick (rather than having to update once to flush pending entities to the real array).
 
 ## Soon
