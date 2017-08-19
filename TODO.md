@@ -1,6 +1,7 @@
 ## Next/Now
 * Client/Server as systems or entitymanagers?
 * Dependencies between systems? Client needs to know about input, possibly argument to make the entitymanagers.
+* Make initial entities put inside an EntityManager available immediately on first tick (rather than having to update once to flush pending entities to the real array).
 
 ## Soon
 * Should entities _not_ reuse IDs to avoid potential networking confusing with destroyed/created entities and interpolation?
