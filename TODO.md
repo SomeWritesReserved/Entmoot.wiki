@@ -1,4 +1,8 @@
 ## Next/Now
+* Separate out:
+  * Applying forces for input.
+  * Updating physics based on forces.
+  * Definition of ClientCommand.
 * Client should use EntityManager?
   * Yes but how, it takes over all entities. Have an interpolation system and then prediction system?
   * Both Client and Server should move away from storing StateSnapshots and instead rely on exposed Entities from EntityManager.
