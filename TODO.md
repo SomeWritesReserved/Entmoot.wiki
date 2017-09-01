@@ -1,4 +1,6 @@
 ## Next/Now
+* Entities cannot have subclasses, too hard to deserialize on client.
+  * Try collection of arrays.
 * Separate out:
   * Applying forces for input.
   * Updating physics based on forces.
