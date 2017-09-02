@@ -1,6 +1,5 @@
 ## Next/Now
-* Entities cannot have subclasses, too hard to deserialize on client.
-  * Try collection of arrays.
+* Reserve entity ID 0 (zero) to avoid potential errors since the default Entity ID will be zero?
 * Separate out:
   * Applying forces for input.
   * Updating physics based on forces.
