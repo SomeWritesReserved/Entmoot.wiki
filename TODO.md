@@ -1,5 +1,6 @@
 ## Next/Now
 * Reserve entity ID 0 (zero) to avoid potential errors since the default Entity ID will be zero?
+* Have Entity class have a reference to the owning EntitySystemManager so it can know if its active or not.
 * Separate out:
   * Applying forces for input.
   * Updating physics based on forces.
