@@ -1,4 +1,6 @@
 ## Next/Now
+* Components shouldn't be fully added or removed until after the current update just like entities.
+  * Instead enforce that components are not added/removed on the fly instead consumed on entity creation?
 * Reserve entity ID 0 (zero) to avoid potential errors since the default Entity ID will be zero?
 * Have Entity class have a reference to the owning EntitySystemManager so it can know if its active or not.
 * Separate out:
