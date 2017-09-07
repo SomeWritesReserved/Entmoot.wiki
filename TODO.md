@@ -1,6 +1,7 @@
 ## Next/Now
 * Reserve entity ID 0 (zero) to avoid potential errors since the default Entity ID will be zero?
-* Have Entity class have a reference to the owning EntitySystemManager so it can know if its active or not.
+* Have Entity class expose IsActive with respect to owning EntityArray.
+  * Need to safe guard against old references that happen to be the same index coming back alive again?
 * Separate out:
   * Applying forces for input.
   * Updating physics based on forces.
