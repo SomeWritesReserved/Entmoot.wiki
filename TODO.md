@@ -1,6 +1,4 @@
 ## Next/Now
-* Components shouldn't be fully added or removed until after the current update just like entities.
-  * Instead enforce that components are not added/removed on the fly instead consumed on entity creation?
 * Reserve entity ID 0 (zero) to avoid potential errors since the default Entity ID will be zero?
 * Have Entity class have a reference to the owning EntitySystemManager so it can know if its active or not.
 * Separate out:
@@ -13,6 +11,7 @@
 * Make initial entities put inside an EntityManager available immediately on first tick (rather than having to update once to flush pending entities to the real array).
 
 ## Soon
+* Enforce that components are not added/removed on the fly, only changed while an entity is still being added.
 * Should entities _not_ reuse IDs to avoid potential networking confusing with destroyed/created entities and interpolation?
   * Maybe have an index for the array and an ID that is never reused.
 * Handling arbitrary numbers of entities and new entities.
