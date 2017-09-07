@@ -1,5 +1,6 @@
 ## Next/Now
-* Reserve entity ID 0 (zero) to avoid potential errors since the default Entity ID will be zero?
+* Clear all components when a new entity gets created.
+* Make initial entities put inside an EntityManager available immediately on first tick (rather than having to update once to flush pending entities to the real array).
 * Have Entity class expose IsActive with respect to owning EntityArray.
   * Need to safe guard against old references that happen to be the same index coming back alive again?
 * Separate out:
@@ -9,9 +10,9 @@
 * Client should use EntityManager?
   * Yes but how, it takes over all entities. Have an interpolation system and then prediction system?
   * Both Client and Server should move away from storing StateSnapshots and instead rely on exposed Entities from EntityManager.
-* Make initial entities put inside an EntityManager available immediately on first tick (rather than having to update once to flush pending entities to the real array).
 
 ## Soon
+* Reserve entity ID 0 (zero) to avoid potential errors since the default Entity ID will be zero?
 * Enforce that components are not added/removed on the fly, only changed while an entity is still being added.
 * Should entities _not_ reuse IDs to avoid potential networking confusing with destroyed/created entities and interpolation?
   * Maybe have an index for the array and an ID that is never reused.
