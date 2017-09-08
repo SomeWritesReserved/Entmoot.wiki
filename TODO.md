@@ -1,5 +1,4 @@
 ## Next/Now
-* Clear all components when a new entity gets created.
 * Make initial entities put inside an EntityManager available immediately on first tick (rather than having to update once to flush pending entities to the real array).
 * Have Entity class expose IsActive with respect to owning EntityArray.
   * Need to safe guard against old references that happen to be the same index coming back alive again?
