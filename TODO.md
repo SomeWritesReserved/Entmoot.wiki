@@ -15,8 +15,11 @@
 * Enforce that components are not added/removed on the fly, only changed while an entity is still being added.
 * Should entities _not_ reuse IDs to avoid potential networking confusing with destroyed/created entities and interpolation?
   * Maybe have an index for the array and an ID that is never reused.
-* Handling arbitrary numbers of entities and new entities.
+* ClientConnection shouldn't store OwnedEntity, instead Entities should have an owned component with clientID.
+  * Client's will need to be told their ID upon connection.
 * Handling connecting new clients.
+  * Need to have a handshake protocol before even instantiating Server and Client classes.
+  * Tell server client name, tell client its ID, version information, TCommandData check, etc.
 * Clean up data usage (remove old packets, be less wasteful, etc.).
 * Be more intelligent with grabbing "latest" packets, won't be last in list due to packet loss.
 * Add debugging tools to drop specific packets, reorder, etc.
