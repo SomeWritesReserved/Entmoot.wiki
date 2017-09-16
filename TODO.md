@@ -3,7 +3,7 @@
 * Add client specific details to EntitySnapshot (otherwise serialization is awkwardly adding fields at the beginning).
   * This means EntitySnapshots must be specific to clients or shared somehow.
 * Update ClientCommand code paths to match new ServerUpdate codepath refactors.
-* Dropped packets now cause jittery prediction (regression).
+* Add unit test for many dropped packet during prediction.
 
 ## Soon
 * Make initial entities put inside an EntityManager available immediately on first tick (rather than having to update once to flush pending entities to the real array).
