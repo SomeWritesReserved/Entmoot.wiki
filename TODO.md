@@ -1,19 +1,13 @@
 ## Next/Now
 * Fix kludgy client-side prediction code (copy a single entity from a server snapshot to render snapshot).
-* Add client specific details to EntitySnapshot (otherwise serialization is awkwardly adding fields at the beginning).
-  * This means EntitySnapshots must be specific to clients or shared somehow.
-* Update ClientCommand code paths to match new ServerUpdate codepath refactors.
+* Use SystemCollection in Client.
 
 
 ## Soon
 * Create Client+Server unit tests.
 * Add unit test for many dropped packet during prediction.
-* Make initial entities put inside an EntityManager available immediately on first tick (rather than having to update once to flush pending entities to the real array).
 * Have Entity class expose IsActive with respect to owning EntityArray.
   * Need to safe guard against old references that happen to be the same index coming back alive again?
-* Client should use EntityManager?
-  * Yes but how, it takes over all entities. Have an interpolation system and then prediction system?
-  * Both Client and Server should move away from storing StateSnapshots and instead rely on exposed Entities from EntityManager.
 * Reserve entity ID 0 (zero) to avoid potential errors since the default Entity ID will be zero?
 * Enforce that components are not added/removed on the fly, only changed while an entity is still being added.
 * Should entities _not_ reuse IDs to avoid potential networking confusing with destroyed/created entities and interpolation?
