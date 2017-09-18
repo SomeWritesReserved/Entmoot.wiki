@@ -4,6 +4,7 @@
   * This means EntitySnapshots must be specific to clients or shared somehow.
 * Update ClientCommand code paths to match new ServerUpdate codepath refactors.
 
+
 ## Soon
 * Create Client+Server unit tests.
 * Add unit test for many dropped packet during prediction.
@@ -22,6 +23,7 @@
 * Handling connecting new clients.
   * Need to have a handshake protocol before even instantiating Server and Client classes.
   * Tell server client name, tell client its ID, version information, TCommandData check, etc.
+  * Client tells server max number of commands it will receive.
 * Clean up data usage (remove old packets, be less wasteful, etc.).
 * Be more intelligent with grabbing "latest" packets, won't be last in list due to packet loss.
 * Add debugging tools to drop specific packets, reorder, etc.
@@ -54,6 +56,7 @@
   * This really needs client side errors to be smoothly corrected (see above).
 * Client side prediction needs to handle commands that apply to several owned entities at once (during an owned entity switch).
   * Not sure this is high enough of a use-case.
+
 
 ## Goals
 * Delta compression.
