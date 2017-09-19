@@ -1,5 +1,4 @@
 ## Next/Now
-* Fix kludgy client-side prediction code (copy a single entity from a server snapshot to render snapshot).
 * Use SystemCollection in Client.
 
 
@@ -50,6 +49,8 @@
   * This really needs client side errors to be smoothly corrected (see above).
 * Client side prediction needs to handle commands that apply to several owned entities at once (during an owned entity switch).
   * Not sure this is high enough of a use-case.
+* Fix kludgy client-side prediction code (copy a single entity from a server snapshot to render snapshot).
+  * Not sure if this is really that bad, felt bad when doing it but doesn't look bad now. Sure its more API surface area to worry about but conceptually the logic seems fine.
 
 
 ## Goals
