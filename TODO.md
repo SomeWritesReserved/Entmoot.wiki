@@ -22,6 +22,7 @@
 * Duplicate packets.
 * Client-side prediction: changing owned entity.
 * Client-side prediction: many dropped packets (more than half of max history).
+* Client-side prediction: several mis-predicts.
 * Server-side tests: successive dropped packets from client (handling multiple commands).
 
 
