@@ -3,23 +3,12 @@
 
 
 ## Soon
-* Create Client+Server unit tests.
-* Have Entity class expose IsActive with respect to owning EntityArray.
-  * Need to safe guard against old references that happen to be the same index coming back alive again?
-* Enforce that components are not added/removed on the fly, only changed while an entity is still being added.
-* Should entities _not_ reuse IDs to avoid potential networking confusion with destroyed/created entities and interpolation?
-  * Maybe have an index for the array and an ID that is never reused.
-* ClientConnection shouldn't store OwnedEntity, instead Entities should have an owned component with clientID.
-  * Client's will need to be told their ID upon connection.
+* Add back server-side lag compensation.
+* Handle client-only entities and avoid conflicts with server IDs (map serverID-to-clientID?).
 * Handling connecting new clients.
   * Need to have a handshake protocol before even instantiating Server and Client classes.
   * Tell server client name, tell client its ID, version information, TCommandData check, etc.
   * Client tells server max number of commands it will receive.
-* Add debugging tools to drop specific packets, reorder, etc.
-* Store snapshots every frame of all relevant information: StateSnapshots, what packets are incoming/old, current frame, render frame number, interpolation state, etc.
-  * Should then be able to rerun simulation step-by-step to debug.
-  * Save to file and replay.
-  * Both client and server so can see discrepancies at exact frames.
 * Measure latency between client and server.
   * Can the render frame offset be changed dynamically if latency changes?
   * This is needed so the client can know how far back to set the rendered frame.
@@ -28,6 +17,7 @@
 
 ## Unit Tests
 * Interpolation: two-dropped packets.
+* Client+Server unit tests (mocked input, verify round trip).
 * Duplicate packets.
 * Client-side prediction: changing owned entity.
 * Client-side prediction: many dropped packets (more than half of max history).
@@ -48,6 +38,18 @@
   * Not sure this is high enough of a use-case.
 * Fix kludgy client-side prediction code (copy a single entity from a server snapshot to render snapshot).
   * Not sure if this is really that bad, felt bad when doing it but doesn't look bad now. Sure its more API surface area to worry about but conceptually the logic seems fine.
+* Have Entity class expose IsActive with respect to owning EntityArray.
+  * Need to safe guard against old references that happen to be the same index coming back alive again?
+* Enforce that components are not added/removed on the fly, only changed while an entity is still being added.
+* Should entities _not_ reuse IDs to avoid potential networking confusion with destroyed/created entities and interpolation?
+  * Maybe have an index for the array and an ID that is never reused.
+* ClientConnection shouldn't store OwnedEntity, instead Entities should have an owned component with clientID.
+  * Client's will need to be told their ID upon connection.
+* Add debugging tools to drop specific packets, reorder, etc.
+* Store snapshots every frame of all relevant information: StateSnapshots, what packets are incoming/old, current frame, render frame number, interpolation state, etc.
+  * Should then be able to rerun simulation step-by-step to debug.
+  * Save to file and replay.
+  * Both client and server so can see discrepancies at exact frames.
 
 
 ## Goals
