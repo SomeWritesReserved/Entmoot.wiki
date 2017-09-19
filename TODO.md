@@ -4,6 +4,7 @@
 
 ## Soon
 * Add back server-side lag compensation.
+* Test that prediction errors are smoothed?
 * Handle client-only entities and avoid conflicts with server IDs (map serverID-to-clientID?).
 * Handling connecting new clients.
   * Need to have a handshake protocol before even instantiating Server and Client classes.
