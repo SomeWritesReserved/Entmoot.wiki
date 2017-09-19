@@ -4,12 +4,10 @@
 
 ## Soon
 * Create Client+Server unit tests.
-* Add unit test for many dropped packet during prediction.
 * Have Entity class expose IsActive with respect to owning EntityArray.
   * Need to safe guard against old references that happen to be the same index coming back alive again?
-* Reserve entity ID 0 (zero) to avoid potential errors since the default Entity ID will be zero?
 * Enforce that components are not added/removed on the fly, only changed while an entity is still being added.
-* Should entities _not_ reuse IDs to avoid potential networking confusing with destroyed/created entities and interpolation?
+* Should entities _not_ reuse IDs to avoid potential networking confusion with destroyed/created entities and interpolation?
   * Maybe have an index for the array and an ID that is never reused.
 * ClientConnection shouldn't store OwnedEntity, instead Entities should have an owned component with clientID.
   * Client's will need to be told their ID upon connection.
@@ -17,8 +15,6 @@
   * Need to have a handshake protocol before even instantiating Server and Client classes.
   * Tell server client name, tell client its ID, version information, TCommandData check, etc.
   * Client tells server max number of commands it will receive.
-* Clean up data usage (remove old packets, be less wasteful, etc.).
-* Be more intelligent with grabbing "latest" packets, won't be last in list due to packet loss.
 * Add debugging tools to drop specific packets, reorder, etc.
 * Store snapshots every frame of all relevant information: StateSnapshots, what packets are incoming/old, current frame, render frame number, interpolation state, etc.
   * Should then be able to rerun simulation step-by-step to debug.
@@ -34,6 +30,7 @@
 * Interpolation: two-dropped packets.
 * Duplicate packets.
 * Client-side prediction: changing owned entity.
+* Client-side prediction: many dropped packets (more than half of max history).
 * Server-side tests: successive dropped packets from client (handling multiple commands).
 
 
