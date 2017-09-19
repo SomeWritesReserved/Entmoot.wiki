@@ -54,4 +54,3 @@
 * Delta compression.
 * Events.
 * Prioritization.
-* Library reorganization.
