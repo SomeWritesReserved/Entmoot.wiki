@@ -4,6 +4,7 @@
 
 ## Soon
 * Add back server-side lag compensation.
+* Create actual socket layer to send/receive bytes of TCP/UDP.
 * Test that prediction errors are smoothed?
 * Handle client-only entities and avoid conflicts with server IDs (map serverID-to-clientID?).
 * Handling connecting new clients.
