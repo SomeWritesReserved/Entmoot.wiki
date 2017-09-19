@@ -1,19 +1,18 @@
 ## Next/Now
-* Use SystemCollection in Client.
+* Add layer above Client/Server to manage the connection.
+  * Handshake first connection and sync up, make sure versions and TCommandData match.
+  * Creating Client/Server classes.
+  * Client sends name, command count, update rate.
+  * Server sends clientID, update rate, components?.
+  * Timeout checking, changing "maps", ping timing (needed so the client can know how far back to set the rendered frame).
 
 
 ## Soon
-* Add back server-side lag compensation.
 * Create actual socket layer to send/receive bytes of TCP/UDP.
+* Add back server-side lag compensation.
 * Test that prediction errors are smoothed?
+* Use SystemCollection in Client.
 * Handle client-only entities and avoid conflicts with server IDs (map serverID-to-clientID?).
-* Handling connecting new clients.
-  * Need to have a handshake protocol before even instantiating Server and Client classes.
-  * Tell server client name, tell client its ID, version information, TCommandData check, etc.
-  * Client tells server max number of commands it will receive.
-* Measure latency between client and server.
-  * Can the render frame offset be changed dynamically if latency changes?
-  * This is needed so the client can know how far back to set the rendered frame.
 * Recovering from packet loss takes a long time to smooth back to corrected position (always RenderDelay+1 frames?).
 
 
