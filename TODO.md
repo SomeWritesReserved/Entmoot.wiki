@@ -19,7 +19,6 @@
 ## Unit Tests
 * Interpolation: two-dropped packets.
 * Client+Server unit tests (mocked input, verify round trip).
-* Listen server.
 * Duplicate packets.
 * Client-side prediction: changing owned entity.
 * Client-side prediction: many dropped packets (more than half of max history).
