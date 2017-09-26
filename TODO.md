@@ -1,10 +1,8 @@
 ## Next/Now
-* Add layer above Client/Server to manage the connection.
-  * Handshake first connection and sync up, make sure versions and TCommandData match.
-  * Creating Client/Server classes.
-  * Client sends name, command count, update rate.
-  * Server sends clientID, update rate, components?.
-  * Timeout checking, changing "maps", ping timing (needed so the client can know how far back to set the rendered frame).
+* Things to sync between client and server:
+  * Max command count, server send rate, client send rate. TCommandData? ComponentsDefinition?
+* Network layer needs to handle timeouts/disconnects and measure ping.
+* Fix interpolation for new entities and new components.
 
 
 ## Soon
