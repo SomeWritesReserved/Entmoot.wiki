@@ -2,7 +2,6 @@
 * Things to sync between client and server:
   * Max command count, server send rate, client send rate. TCommandData? ComponentsDefinition?
 * Network layer needs to handle timeouts/disconnects and measure ping.
-* Fix interpolation for new entities and new components.
 
 
 ## Soon
@@ -55,6 +54,6 @@
 
 
 ## Goals
-* Delta compression.
 * Events.
+* Delta compression.
 * Prioritization.
