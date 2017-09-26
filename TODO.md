@@ -20,6 +20,7 @@
 * Interpolation: two-dropped packets.
 * Client+Server unit tests (mocked input, verify round trip).
 * Duplicate packets.
+* Client-side interpolation: new created entities.
 * Client-side prediction: changing owned entity.
 * Client-side prediction: many dropped packets (more than half of max history).
 * Client-side prediction: several mis-predicts.
