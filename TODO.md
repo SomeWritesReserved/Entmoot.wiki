@@ -1,5 +1,6 @@
 ## Next/Now
 * Handle client-only entities and avoid conflicts with server IDs (map serverID-to-clientID?).
+* Have some way for game logic to define what entity a client controls.
 
 
 ## Soon
