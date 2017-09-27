@@ -1,15 +1,14 @@
 ## Next/Now
-* Things to sync between client and server:
-  * Max command count, server send rate, client send rate. TCommandData? ComponentsDefinition?
-* Network layer needs to handle timeouts/disconnects and measure ping.
+* Handle client-only entities and avoid conflicts with server IDs (map serverID-to-clientID?).
 
 
 ## Soon
-* Create actual socket layer to send/receive bytes of TCP/UDP.
+* Things to sync between client and server:
+  * Max command count, server send rate, client send rate. TCommandData? ComponentsDefinition?
+* Network layer needs to handle timeouts/disconnects and measure ping.
 * Add back server-side lag compensation.
 * Test that prediction errors are smoothed?
 * Use SystemCollection in Client.
-* Handle client-only entities and avoid conflicts with server IDs (map serverID-to-clientID?).
 * Recovering from packet loss takes a long time to smooth back to corrected position (always RenderDelay+1 frames?).
 
 
