@@ -24,3 +24,4 @@ This lists the various optimizations that were done and the resulting bytes/seco
 | Only send attached components | 8240 | 4020 |
 | Send cmd every 2nd tick | 8240 | 2610 |
 | Send smd every 3rd tick | 8240 | 1940 |
+| Delta compression | 1120 (nothing changing) | 1940 |
