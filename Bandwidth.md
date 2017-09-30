@@ -15,13 +15,14 @@ The following tables shows how many bytes can make up a single update given the 
 This lists the various optimizations that were done and the resulting bytes/second. Each optimization is built off the previous one (unless otherwise noted). These numbers are based on *TestGame3D* data structures:
 1. 13 entities with capacity of 30 (4 players and 9 entities).
 1. Entities have a single component of 28 bytes (vec3 + quat).
-1. Client commands are 10 bytes (int16 + vec2)
+1. Client commands are 10 bytes (int16 + vec2).
+1. Server SendRate is every 3 ticks.
 
-| Optimization | Server | Client |
-| --- | --- | --- |
-| None | 17760 | 54420 |
-| Only unacked commands | 17760 | 4020 |
-| Only send attached components | 8240 | 4020 |
-| Send cmd every 2nd tick | 8240 | 2610 |
-| Send smd every 3rd tick | 8240 | 1940 |
-| Delta compression | 1120 (nothing changing) | 1940 |
+| Optimization | Server | Client | Comments |
+| --- | --- | --- | --- |
+| None | 17760 | 54420 |  |
+| Only unacked commands | 17760 | 4020 | Will depend on latency (more latency means more roundtrip time and more unacked commands to send each update) |
+| Only send attached components | 8240 | 4020 |  |
+| Send cmd every 2nd tick | 8240 | 2610 |  |
+| Send smd every 3rd tick | 8240 | 1940 |  |
+| Delta compression | 1120 (nothing changing) | 1940 | 56 bytes of overhead for "empty" server update. |
