@@ -19,6 +19,7 @@
 
 
 ## Unit Tests
+* Delta Compression: what happens if the client doesn't have the previous snapshot stored.
 * Interpolation: two-dropped packets.
 * Client+Server unit tests (mocked input, verify round trip).
 * Duplicate packets.
@@ -60,5 +61,4 @@
 
 ## Goals
 * Events.
-* Delta compression.
 * Prioritization.
