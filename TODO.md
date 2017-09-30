@@ -60,5 +60,6 @@
 
 
 ## Goals
+* Lag compensation.
 * Events.
 * Prioritization.
