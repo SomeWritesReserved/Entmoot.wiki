@@ -10,3 +10,16 @@ The following tables shows how many bytes can make up a single update given the 
 | Every 3 ticks (20 updates/sec) | 20,000 | 18,750 | 2250 | _1500_ | 1125 |
 | Every 2 ticks (30 updates/sec) | 13,333 | 12,500 | _1500_ | 1000 |  750 |
 | Every 1 ticks (60 updates/sec) |  6,666 |  6,250 |  750 |  500 |  375 |
+
+### Optimizations
+This lists the various optimizations that were done and the resulting bytes/second. Each optimization is built off the previous one (unless otherwise noted). These numbers are based on *TestGame3D* data structures:
+1. 13 entities with capacity of 30 (4 players and 9 entities).
+1. Entities have a single component of 28 bytes (vec3 + quat).
+1. Client commands are 10 bytes (int16 + vec2)
+
+| Optimization | Server | Client |
+| --- | --- | --- |
+| None | 17760 | 54420 |
+| Only unacked commands | 17760 | 4020 |
+| Send cmd every 2nd tick | 17760 | 2610 |
+| Send smd every 3rd tick | 17760 | 1940 |
