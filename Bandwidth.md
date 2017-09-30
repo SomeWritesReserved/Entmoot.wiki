@@ -21,5 +21,6 @@ This lists the various optimizations that were done and the resulting bytes/seco
 | --- | --- | --- |
 | None | 17760 | 54420 |
 | Only unacked commands | 17760 | 4020 |
-| Send cmd every 2nd tick | 17760 | 2610 |
-| Send smd every 3rd tick | 17760 | 1940 |
+| Only send attached components | 8240 | 4020 |
+| Send cmd every 2nd tick | 8240 | 2610 |
+| Send smd every 3rd tick | 8240 | 1940 |
