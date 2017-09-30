@@ -8,6 +8,8 @@
 
 
 ## Soon
+* Need to make sure client and server frame ticks don't drift away from each other.
+  * If client tick gets ahead of server tick, nothing is rendered.
 * Things to sync between client and server:
   * Max command count, server send rate, client send rate. TCommandData? ComponentsDefinition?
 * Network layer needs to handle timeouts/disconnects and measure ping.
