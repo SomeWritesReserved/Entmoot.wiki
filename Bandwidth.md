@@ -26,3 +26,4 @@ This lists the various optimizations that were done and the resulting bytes/seco
 | Send cmd every 2nd tick | 8240 | 2610 |  |
 | Send smd every 3rd tick | 8240 | 1940 |  |
 | Delta compression | 1120 (nothing changing) | 1940 | 56 bytes of overhead for "empty" server update. |
+| (Added second component here) | 1280 (nothing changing | 1940 | 64 bytes of overhead (8 bytes per component type) |
