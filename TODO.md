@@ -24,11 +24,8 @@
 * Client+Server unit tests (mocked input, verify round trip).
 * Duplicate packets.
 * Client-side interpolation: new created entities.
-* Client-side prediction: changing owned entity.
 * Client-side prediction: many dropped packets (more than half of max history).
-* Client-side prediction: several mis-predicts.
 * Server-side tests: successive dropped packets from client (handling multiple commands).
-* Entity: EntityArray enumerator.
 
 
 ## Shelved
@@ -46,7 +43,7 @@
 * Have Entity class expose IsActive with respect to owning EntityArray.
   * Need to safe guard against old references that happen to be the same index coming back alive again?
 * Enforce that components are not added/removed on the fly, only changed while an entity is still being added.
-  * Why? This should work fine shouldn't it?
+  * Why? This should work fine shouldn't it? I guess this is funky with interpolation.
 * Should entities _not_ reuse IDs to avoid potential networking confusion with destroyed/created entities and interpolation?
   * Maybe have an index for the array and an ID that is never reused.
 * ClientConnection shouldn't store OwnedEntity, instead Entities should have an owned component with clientID.
@@ -55,6 +52,8 @@
   * Should then be able to rerun simulation step-by-step to debug.
   * Save to file and replay.
   * Both client and server so can see discrepancies at exact frames.
+* Unit tests:
+  * Client-side prediction: changing owned entity.
 
 
 ## Goals
