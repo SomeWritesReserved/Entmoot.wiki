@@ -1,5 +1,4 @@
 ## Next/Now
-* Have some way for game logic to define what entity a client controls.
 * Reduce the amount of bandwidth needed for updates (server and client).
   * Includes both engine side (reducing header, only use a bit for entity state) and game side (TComponent and TCommandData).
 * Disconnecting clients (timeouts and requests).
@@ -55,6 +54,7 @@
   * Should then be able to rerun simulation step-by-step to debug.
   * Save to file and replay.
   * Both client and server so can see discrepancies at exact frames.
+* Have some way for game logic to define what entity a client controls.
 * Unit tests:
   * Client-side prediction: changing owned entity.
 
