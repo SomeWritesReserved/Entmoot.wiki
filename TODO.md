@@ -40,8 +40,6 @@
   * This definitely feels like the right thing to do so clients aren't running around while disconnected, but it also causes terrible snapping once the packet loss is over and the client recovers. In this case doing full prediction the whole time means the client never even notices the packet loss but with the cap the client will stutter.
   * This can simply be done by doing .Take() on the clientCommandNotAckedByServer foreach.
   * This really needs client side errors to be smoothly corrected (see above).
-* Fix kludgy client-side prediction code (copy a single entity from a server snapshot to render snapshot).
-  * Not sure if this is really that bad, felt bad when doing it but doesn't look bad now. Sure its more API surface area to worry about but conceptually the logic seems fine.
 * Have Entity class expose IsActive with respect to owning EntityArray.
   * Need to safe guard against old references that happen to be the same index coming back alive again?
 * Enforce that components are not added/removed on the fly, only changed while an entity is still being added.
