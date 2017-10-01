@@ -17,6 +17,8 @@
 * Use SystemCollection in Client.
 * Recovering from packet loss takes a long time to smooth back to corrected position (always RenderDelay+1 frames?).
 * Verify no garbage is ever created (by at least server).
+* Lag compensation.
+* Events.
 
 
 ## Unit Tests
@@ -58,6 +60,4 @@
 
 
 ## Goals
-* Lag compensation.
-* Events.
 * Prioritization.
