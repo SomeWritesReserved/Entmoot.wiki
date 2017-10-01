@@ -1,11 +1,11 @@
 ## Next/Now
-* Handle client-only entities and avoid conflicts with server IDs (map serverID-to-clientID?).
 * Have some way for game logic to define what entity a client controls.
 * Reduce the amount of bandwidth needed for updates (server and client).
   * Includes both engine side (reducing header, only use a bit for entity state) and game side (TComponent and TCommandData).
 
 
 ## Soon
+* Handle client-only entities and avoid conflicts with server IDs (map serverID-to-clientID?).
 * Need to make sure client and server frame ticks don't drift away from each other.
   * If client tick gets ahead of server tick, nothing is rendered.
 * Things to sync between client and server:
