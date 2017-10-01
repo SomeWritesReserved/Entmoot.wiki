@@ -2,6 +2,7 @@
 * Have some way for game logic to define what entity a client controls.
 * Reduce the amount of bandwidth needed for updates (server and client).
   * Includes both engine side (reducing header, only use a bit for entity state) and game side (TComponent and TCommandData).
+* Disconnecting clients (timeouts and requests).
 
 
 ## Soon
