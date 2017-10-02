@@ -1,22 +1,21 @@
 ## Next/Now
-* Reduce the amount of bandwidth needed for updates (server and client).
-  * Includes both engine side (reducing header, only use a bit for entity state) and game side (TComponent and TCommandData).
 * Disconnecting clients (timeouts and requests).
+
+
+## Ongoing
+* Reduce the amount of bandwidth needed for updates (server and client).
+  * Reducing update headers, only use a bit for entity state.
 
 
 ## Soon
 * Handle client-only entities and avoid conflicts with server IDs (map serverID-to-clientID?).
 * Need to make sure client and server frame ticks don't drift away from each other.
-  * If client tick gets ahead of server tick, nothing is rendered.
+  * If client tick gets ahead of server tick, nothing is rendered. Base on time instead of tick number?
 * Things to sync between client and server:
-  * Max command count, server send rate, client send rate. TCommandData? ComponentsDefinition?
-* Network layer needs to handle timeouts/disconnects and measure ping.
-* Add back server-side lag compensation.
-* Test that prediction errors are smoothed?
+  * Max command count, server send rate, client send rate, TCommandData type, ComponentsDefinition type/order.
+* Network layer needs to measure ping.
 * Use SystemCollection in Client.
 * Recovering from packet loss takes a long time to smooth back to corrected position (always RenderDelay+1 frames?).
-* Verify no garbage is ever created on Client.
-  * Verified server on 10-1-2017.
 * Lag compensation.
 * Events.
 
