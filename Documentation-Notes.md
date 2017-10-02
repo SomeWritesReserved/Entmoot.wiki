@@ -1,3 +1,13 @@
+## The Engine Stack
+
+| Layer | Classes | Notes |
+| --- | --- | --- |
+| Network Layer | NetworkServer/NetworkClient | This layer handles the actual UDP connections and communication, but does no game updating or simulation. All it does is manage network state and provide the Game layer with way to communicate to connected peers. |
+| Game Layer | GameServer/GameClient | This layer handles simulating and updating the game entities, but is agnostic of how it communicates to peers (could be a networked connection or a direct memory stream). |
+| Update/Snapshot Layer | EntitySnapshot/ClientCommand | This layer is the data that is sent back and forth between peers as serialized updates, which includes all the State layer information plus metadata about _when_ the snapshot was taken/sent/received. |
+| State/Entity Layer | SystemCollection+EntityArray+ComponentArray/TCommandData | The meat and potatoes of the simulation, this layer represents the actual state of the game. ComponentArrays define data that is stored in an EntityArray which is then updated by ISystems. The client's use TCommandData as their request for state changes. |
+
+## Decisions and Explanations
 * Clients will sync their game ticks to the server's ticks.
   * This way all network communications will be consistent: clients can tell the server what frame they are rendering and since those frame IDs match the server's IDs, lag compensation becomes easy.
   * It remains to be seen how this will be affected by latency and jitter.
