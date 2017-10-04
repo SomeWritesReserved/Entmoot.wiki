@@ -1,5 +1,6 @@
 ## Next/Now
 * Disconnecting clients (timeouts and requests).
+* Test client-side prediction with velocity-based input.
 
 
 ## Ongoing
