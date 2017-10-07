@@ -1,5 +1,9 @@
 ## Next/Now
 * Disconnecting clients (timeouts and requests).
+* Improve client command handling.
+  * Try to process commands during Update by storing them when they are read in from the network?
+  * Right now its kludgy because systems need to prevent updating the entity twice (once when processed from network update then again during Update). TestGame3D duplicates player physics so its _not_ done during Update (only on network update).
+  * Could just have IClientCommandedSystem have a client and server method, where the server method doesn't update movement but the client method does. 
 
 
 ## Ongoing
