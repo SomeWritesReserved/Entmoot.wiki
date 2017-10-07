@@ -1,11 +1,10 @@
 ## Next/Now
 * Disconnecting clients (timeouts and requests).
-* Test client-side prediction with velocity-based input.
-* Client-side prediction errors should be smoothly corrected.
-  * Last thing to do that will make the networking game-ready.
 
 
 ## Ongoing
+* Client-side prediction errors should be smoothly corrected.
+  * Last thing to do that will make the networking game-ready.
 * Reduce the amount of bandwidth needed for updates (server and client).
   * Reducing update headers, only use a bit for entity state.
 
