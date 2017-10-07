@@ -1,6 +1,8 @@
 ## Next/Now
 * Disconnecting clients (timeouts and requests).
 * Test client-side prediction with velocity-based input.
+* Client-side prediction errors should be smoothly corrected.
+  * Last thing to do that will make the networking game-ready.
 
 
 ## Ongoing
