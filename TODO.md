@@ -8,6 +8,7 @@
 * Reduce the amount of bandwidth needed for updates (server and client).
   * Reducing update headers, only use a bit for entity state.
   * Don't send entire component arrays if all are the same. Send single byte to flag which component arrays are sent.
+  * StateArray should only serialize enough bytes for capacity (i.e. 1 byte or 2 bytes instead of full 4-byte int).
 
 
 ## Soon
