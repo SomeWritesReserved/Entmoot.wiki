@@ -1,6 +1,4 @@
 ## Next/Now
-* Handle client-only entities and avoid conflicts with server IDs (map serverID-to-clientID?).
-* Events.
 
 
 ## Ongoing
@@ -13,6 +11,8 @@
 
 
 ## Soon
+* Events.
+* Handle client-only entities and avoid conflicts with server IDs (map serverID-to-clientID?).
 * Need to make sure client and server frame ticks don't drift away from each other.
   * If client tick gets ahead of server tick, nothing is rendered. Base on time instead of tick number?
 * Things to check/enforce between client and server:
