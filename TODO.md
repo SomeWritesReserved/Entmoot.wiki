@@ -1,11 +1,5 @@
 ## Next/Now
 * Disconnecting clients (timeouts and requests).
-* Improve client command handling, figure out what approach to do:
-  * IClientCommandedSystem
-  * IClientCommand.Process and IClientCommand.Predict.
-* Different systems all together for client and server?
-  * Process vs Predict.
-  * Systems probably want to know commanding entity on the client. Might want to know all clients' entities on the server.
 
 
 ## Ongoing
@@ -13,6 +7,7 @@
   * Last thing to do that will make the networking game-ready.
 * Reduce the amount of bandwidth needed for updates (server and client).
   * Reducing update headers, only use a bit for entity state.
+  * Don't send entire component arrays if all are the same. Send single byte to flag which component arrays are sent.
 
 
 ## Soon
