@@ -1,4 +1,6 @@
 ## Next/Now
+* Add clocks to engine and networking.
+  * Measure latency/ping.
 
 
 ## Ongoing
@@ -16,9 +18,9 @@
 * Need to make sure client and server frame ticks don't drift away from each other.
   * If client tick gets ahead of server tick, nothing is rendered. Base on time instead of tick number?
   * If client gets ahead, make ticks longer in real time (not simulation time). If client gets behind, make ticks shorter in real time (not simulation time). See [here](https://engineering.riotgames.com/news/determinism-league-legends-unified-clock).
+  * This means networking layer needs to be in control of updating the game layer, potentially with different clocks.
 * Things to check/enforce between client and server:
   * Max command count, server send rate, client send rate, TCommandData type, ComponentsDefinition type/order.
-* Network layer needs to measure ping.
 * Recovering from packet loss takes a long time to smooth back to corrected position (always RenderDelay+1 frames?).
 
 
