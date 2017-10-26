@@ -1,6 +1,7 @@
 ## Next/Now
 * Add clocks to engine and networking.
   * Measure latency/ping.
+* Make Network layer update Game layer.
 
 
 ## Ongoing
