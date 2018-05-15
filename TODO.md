@@ -1,5 +1,7 @@
 ## Next/Now
-
+* Make Network layer update Game layer.
+* Add clocks to engine and networking.
+  * Measure latency/ping.
 
 
 ## Ongoing
@@ -11,10 +13,7 @@
 
 ## Soon
 * Events.
-* Handle client-only entities and avoid conflicts with server IDs (map serverID-to-clientID?).
-* Add clocks to engine and networking.
-  * Measure latency/ping.
-* Make Network layer update Game layer.
+* Create client-only entities and avoid conflicts with server IDs (map serverID-to-clientID?).
 * Need to make sure client and server frame ticks don't drift away from each other.
   * If client tick gets ahead of server tick, nothing is rendered. Base on time instead of tick number?
   * If client gets ahead, make ticks longer in real time (not simulation time). If client gets behind, make ticks shorter in real time (not simulation time). See [here](https://engineering.riotgames.com/news/determinism-league-legends-unified-clock).
