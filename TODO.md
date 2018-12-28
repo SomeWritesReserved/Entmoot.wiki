@@ -29,6 +29,7 @@
 * Game loop management
 * Player movement
 * Collisions
+* Audio/sound
 
 
 ## Unit Tests
