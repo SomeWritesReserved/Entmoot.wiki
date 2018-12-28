@@ -29,7 +29,10 @@
 * Game loop management
 * Player movement
 * Collisions
-* Audio/sound
+* Ephemeral events
+** Audio/sound
+** Smell?
+** Important visual cues (glinting, explosions)
 
 
 ## Unit Tests
