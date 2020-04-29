@@ -1,7 +1,10 @@
 ## Next/Now
 * Make Network layer update Game layer.
+  * Otherwise consumers needs to care about both layers which is annoying.
 * Add clocks to engine and networking.
   * Measure latency/ping.
+* Server-side: multiple client commands are applied at once and then updated a single time. Instead the entity should be updated after each command is applied. This is how prediction works. This is important because otherwise getting two commands at once behaves differently from getting two commands over two frames.
+  * Example: frame 1 move forward, frame 2 move right. Right now this is a net movement of (1,1) which could clip a corner. If updates were after each command application then it would be (1,0) then (0,1) which would clear a corner.
 
 
 ## Ongoing
