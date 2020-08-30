@@ -4,11 +4,7 @@
 * Add clocks to engine and networking.
   * Measure latency/ping.
 * Server-side: multiple client commands are applied at once and then updated a single time.
-  * Instead the entity could be updated after each command is applied. This is how prediction works. This is important because otherwise getting two commands at once behaves differently from getting two commands over two frames.
-    * Example: frame 1 move forward, frame 2 move right. Right now this is a net movement of (1,1) which could clip a corner. If updates were after each command application then it would be (1,0) then (0,1) which would clear a corner.
-  * Or CommandData.ApplyToEntity could just update the entity right then and there but would need access to the other systems and the EntityArray.
-    * This would replace the need for a dummy component to hold player data and a player movement system and also the ClientPrediction method on systems altogether.
-    * See https://github.com/SomeWritesReserved/Entmoot/commit/12c249e98199405c30577deb2602653d3af0c5e0
+  * Issue #4.
 
 ## Ongoing
 * Reduce the amount of bandwidth needed for updates (server and client).
