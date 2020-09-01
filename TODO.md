@@ -8,6 +8,7 @@
 * Graceful disconnect.
 * Client-side timeout.
 * Client reconnect (recreate new socket).
+* Unit tests for prediction that would fail with additive prediction.
 
 ## Ongoing
 * Reduce the amount of bandwidth needed for updates (server and client).
