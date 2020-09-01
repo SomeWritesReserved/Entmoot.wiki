@@ -5,6 +5,7 @@
   * Measure latency/ping.
 * Server-side: multiple client commands are applied at once and then updated a single time.
   * Issue #4.
+* Graceful disconnect.
 
 ## Ongoing
 * Reduce the amount of bandwidth needed for updates (server and client).
