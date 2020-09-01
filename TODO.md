@@ -18,6 +18,7 @@
 
 
 ## Soon
+* When syncing frame ticks on connect, should we take into account latency? If not that means a client's render frame is (latency + render delay) frames behind the server, which changes lag compensation.
 * Events.
 * Create client-only entities and avoid conflicts with server IDs (map serverID-to-clientID?).
 * Need to make sure client and server frame ticks don't drift away from each other.
