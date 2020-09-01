@@ -7,6 +7,7 @@
   * Issue #4.
 * Graceful disconnect.
 * Client-side timeout.
+* Client reconnect (recreate new socket).
 
 ## Ongoing
 * Reduce the amount of bandwidth needed for updates (server and client).
