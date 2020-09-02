@@ -5,8 +5,6 @@
   * Measure latency/ping.
 * Graceful disconnect.
 * Client-side timeout.
-* Client reconnect (recreate new socket).
-* Unit tests for prediction that would fail with additive prediction.
 
 ## Ongoing
 * Reduce the amount of bandwidth needed for updates (server and client).
@@ -17,6 +15,10 @@
 
 ## Soon
 * When syncing frame ticks on connect, should we take into account latency? If not that means a client's render frame is (latency + render delay) frames behind the server, which changes lag compensation.
+* Improve space of serialized bools.
+  * When the first bool is encountered, write a byte, future bools would use the remaining bytes.
+* Client reconnect (recreate new socket).
+* Unit tests for prediction that would fail with additive prediction.
 * Events.
 * Create client-only entities and avoid conflicts with server IDs (map serverID-to-clientID?).
 * Need to make sure client and server frame ticks don't drift away from each other.
