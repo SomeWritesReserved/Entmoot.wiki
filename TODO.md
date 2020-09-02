@@ -3,8 +3,6 @@
   * Otherwise consumers needs to care about both layers which is annoying.
 * Add clocks to engine and networking.
   * Measure latency/ping.
-* Server-side: multiple client commands are applied at once and then updated a single time.
-  * Issue #4.
 * Graceful disconnect.
 * Client-side timeout.
 * Client reconnect (recreate new socket).
