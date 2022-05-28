@@ -6,6 +6,13 @@
 * Graceful disconnect.
 * Client-side timeout.
 
+## Optimizations
+* EntityArray.EndUpdate is slow. Should only hit the entities added/removed.
+* Avoid EntityState? Infer state based on having any components? An entity with no components is assumed gone next update.
+* Systems shouldn't iterate over full entityarray, instead iterate over component array that matters to them, should be faster.
+* Component.Equals() will be crazy slow for large number of entities. Some kind of hashing instead?
+* Serialization should prefer block copying where possible (state arrays).
+
 ## Ongoing
 * Reduce the amount of bandwidth needed for updates (server and client).
   * Reducing update headers, only use a bit for entity state.
