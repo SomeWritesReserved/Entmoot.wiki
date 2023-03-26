@@ -13,7 +13,7 @@ The following tables shows how many bytes can make up a single update given the 
 
 ### Optimizations
 
-**This data is old, based on the old "array-based" serialization. The new "entity-based" serialization does not have these fixed overheads. Entity-based serialization is all about how many entities changed and need to be serialized. If that number is zero then zero bytes are sent.**
+_**This data is old, based on the old "array-based" serialization. The new "entity-based" serialization does not have these fixed overheads. Entity-based serialization is all about how many entities changed and need to be serialized. If that number is zero then zero bytes are sent.**_
 
 This lists the various optimizations that were done and the resulting bytes/second. Each optimization is built off the previous one (unless otherwise noted). These numbers are based on *TestGame3D* data structures:
 1. 13 entities with capacity of 30 (4 players and 9 entities).
