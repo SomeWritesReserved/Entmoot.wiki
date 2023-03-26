@@ -13,4 +13,16 @@ This change is a tradeoff. Entity-based serialization isn't universally better, 
 
 This new serialization approach also opens the door for "prioritized entity updates" where only a certain number of important entities get serialized if there are too many to serialize at once. This prioritization could be based on a player's location, view angles, etc.
 
-One consequence of this scheme is that alive-but-empty entities are not replicated to clients. In other words, entities that do exist but have zero components are treated as non-existent entities to clients. I think this is ok because an entity with no components can't do anything anyway.
+One consequence of this scheme is that alive-but-empty entities are not replicated to clients. In other words, entities that do exist but have zero components are treated as non-existent entities to clients. I think this is ok because an entity with no components can't do anything anyway. Additionally because of the 16-bit/2-byte masks, there can only be 65,535 entities and 16 component types. If a game needs more than we can increase these to 24-bit/3-byte masks for 16,777,216 entities and 24 component types, at the expense of more overhead and less dynamic entities changing at once.
+
+Code changes:
+-EntityArray.Serialize/Deserialize now does all of the logic (previously ComponentArray would).
+-ComponentArray's interface was changed since it now needs to check and serialized individual entities instead of all entities. The old methods were removed. The new interface is a bit more leaky and cumbersome now, but that the performance trade off.
+-Changed ComponentArray from a StateArray to a bool[] array since we don't need the space optimization of StateArray.
+-Deleted StateArray since it is not used and it never had a good name and was confusing to see.
+-Deserialization now keeps deserializing until there are no more bytes (instead of assuming the length based on entity capacity), so a lot of places in tests and debug code had to be updated to make sure the length of an IncomingMessage was correct.
+-Added a test to NetTest3D to make sure component removal and adding is correctly serialized (more color changing).
+-Some unit tests asserted entity state, but because the state of an entity is only serialized if it has changed, these unit tests were testing behavior that no longer exists. In some cases I removed the asserts (UpdateSerializersTests). In other cases I modified the tests (EntityTests).
+-Added a unit test to test removing an entity during delta compression (which is different from the overwrite unit test because that test is about making sure the deserialized data overwrites the current data correctly while this test makes sure the client sees the entity as removed).
+
+Performance changes:
