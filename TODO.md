@@ -11,14 +11,8 @@
 * Avoid EntityState? Infer state based on having any components? An entity with no components is assumed gone next update.
 * Systems shouldn't iterate over full entityarray, instead iterate over component array that matters to them, should be faster.
 * Component.Equals() will be crazy slow for large number of entities. Some kind of hashing instead?
-* Serialization should prefer block copying where possible (state arrays).
 
 ## Ongoing
-* Reduce the amount of bandwidth needed for updates (server and client).
-  * Reducing update headers, only use a bit for entity state.
-    * The Creating and Removing states are necessary to serialize since they only exist during the course of an Update (and serialization happens after an update).
-  * Don't send entire component arrays if all are the same. Send single byte to flag which component arrays are sent.
-  * StateArray should only serialize enough bytes for capacity (i.e. 1 byte or 2 bytes instead of full 4-byte int).
 
 
 ## Soon
