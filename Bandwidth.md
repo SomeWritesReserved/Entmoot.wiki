@@ -12,6 +12,9 @@ The following tables shows how many bytes can make up a single update given the 
 | Every 1 ticks (60 updates/sec) |  6,666 |  6,250 |  750 |  500 |  375 |
 
 ### Optimizations
+
+**This data is old, based on the old "array-based" serialization. The new "entity-based" serialization does not have these fixed overheads. Entity-based serialization is all about how many entities changed and need to be serialized. If that number is zero then zero bytes are sent.**
+
 This lists the various optimizations that were done and the resulting bytes/second. Each optimization is built off the previous one (unless otherwise noted). These numbers are based on *TestGame3D* data structures:
 1. 13 entities with capacity of 30 (4 players and 9 entities).
 1. Entities have a single component of 28 bytes (vec3 + quat).
@@ -26,4 +29,5 @@ This lists the various optimizations that were done and the resulting bytes/seco
 | Send cmd every 2nd tick | 8240 | 2610 |  |
 | Send smd every 3rd tick | 8240 | 1940 |  |
 | Delta compression | 1120 (nothing changing) | 1940 | 56 bytes of overhead for "empty" server update. |
-| (Added 2 components here) | 1440 (nothing changing | 1940 | 72 bytes of overhead (8 bytes per component type) |
+| (Added 2 components here) | 1440 (nothing changing) | 1940 | 72 bytes of overhead (8 bytes per component type) |
+| Entity-based serialization| 0 (nothing changing) | 1940 | Entity-based means nothing is sent if nothing changed. When entities change there is a fixed 6-byte overhead for each changed entity. |
