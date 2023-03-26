@@ -25,4 +25,25 @@ Code changes:
 -Some unit tests asserted entity state, but because the state of an entity is only serialized if it has changed, these unit tests were testing behavior that no longer exists. In some cases I removed the asserts (UpdateSerializersTests). In other cases I modified the tests (EntityTests).
 -Added a unit test to test removing an entity during delta compression (which is different from the overwrite unit test because that test is about making sure the deserialized data overwrites the current data correctly while this test makes sure the client sees the entity as removed).
 
-Performance changes:
+Performance changes: In general, CPU performance increased for serialization/deserialization. Benchmarks taken on my 11700k.
+No changes for 1000 entities and 0 components: serialization 10 us, deserialization 107 us, 0 bytes (AllEntities_NoComponents_NoChanges).
+No changes for 1000 entities and 12 components: serialization 10 us, deserialization 219 us, 0 bytes (AllEntities_AllComponents_NoChanges).
+All change for 1000 entities and 12 components: serialization 550 us, deserialization 578 us, 294000 bytes (AllEntities_AllComponents_AllChanged).
+
+The following table is for 1000 entities and 12 component types.
+
+BEFORE
+
+              Scenario               | Serialization | Deserialization | bytes sent |
+AllEntities_NoComponents_NoChanges   |       73      |         84      |     4072   |
+AllEntities_AllComponents_NoChanges  |      132      |         85      |     4072   |
+AllEntities_AllComponents_25Changed  |      133      |         86      |     5272   |
+AllEntities_AllComponents_AllChanged |      349      |        455      |   292072   |
+
+AFTER
+
+              Scenario               | Serialization | Deserialization | bytes sent |
+AllEntities_NoComponents_NoChanges   |      107      |         10      |        0   |
+AllEntities_AllComponents_NoChanges  |      219      |         10      |        0   |
+AllEntities_AllComponents_25Changed  |      224      |         17      |     1350   |
+AllEntities_AllComponents_AllChanged |      550      |        578      |   294000   |
