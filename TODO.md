@@ -28,7 +28,8 @@
 * Things to check/enforce between client and server:
   * Max command count, server send rate, client send rate, TCommandData type, ComponentsDefinition type/order.
 * Recovering from packet loss takes a long time to smooth back to corrected position (always RenderDelay+1 frames?).
-
+* Consider making update have different read EntityArray vs write EntityArray.
+  * This would remove the need for EntityState (creating and removing) and make updating atomic (which EntityState tries to do but component updates aren't).
 
 ## Game Subsystems
 * Rendering
