@@ -1,6 +1,4 @@
 ## Next/Now
-* Make Network layer update Game layer.
-  * Otherwise consumers needs to care about both layers which is annoying.
 * Add clocks to engine and networking.
   * Measure latency/ping.
 * Graceful disconnect.
@@ -12,10 +10,10 @@
 * Systems shouldn't iterate over full entityarray, instead iterate over component array that matters to them, should be faster.
 * Component.Equals() will be crazy slow for large number of entities. Some kind of hashing instead?
 
-## Ongoing
-
-
 ## Soon
+* Combine Network layer and Game layer for easier consumption.
+  * Otherwise consumers needs to care about both layers which is annoying.
+  * Make Network layer update Game layer? Not sure, some tests are written assuming they can be updated separately.
 * When syncing frame ticks on connect, should we take into account latency? If not that means a client's render frame is (latency + render delay) frames behind the server, which changes lag compensation.
 * Improve space of serialized bools.
   * When the first bool is encountered, write a byte, future bools would use the remaining bytes.
